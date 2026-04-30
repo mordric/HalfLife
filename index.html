@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Half-Life Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="container">
+  <div id="controls-panel">
+    <h1>Half-Life Simulation</h1>
+
+    <label>Half-life:
+      <select id="halfLifePreset">
+        <option value="2">Fast (2 s)</option>
+        <option value="5" selected>Medium (5 s)</option>
+        <option value="10">Slow (10 s)</option>
+        <option value="custom">Custom</option>
+      </select>
+    </label>
+
+    <label>Custom Half-life:
+      <input type="number" id="customHalfLife" value="5" min="0.1" step="0.1">
+    </label>
+
+    <label>Time Step:
+      <input type="range" id="dtSlider" min="0.1" max="2" step="0.1" value="1">
+      <span id="dtValue">1.0 s</span>
+    </label>
+
+    <label>Simulation Speed:
+      <select id="speedPreset">
+        <option value="slow">Slow (2x step time)</option>
+        <option value="realtime" selected>Real-time</option>
+        <option value="fast">Fast (0.5s updates)</option>
+      </select>
+    </label>
+
+    <label>Particles:
+      <input type="range" id="particleSlider" min="50" max="500" step="10" value="200">
+      <span id="particleValue">200</span>
+    </label>
+
+    <div class="button-row">
+      <button id="playBtn">Play</button>
+      <button id="stepBtn">Step</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <hr style="margin: 16px 0; border: 1px solid #333;">
+    
+    <div style="margin: 12px 0;">
+      <button id="runTrialsBtn" style="width: 100%; padding: 10px; font-size: 14px; background: #2a5; color: white; border: none; border-radius: 4px; cursor: pointer;">Run 30 Trials</button>
+      <div id="trialProgress" style="margin-top: 8px; text-align: center; font-size: 13px; color: #0af; display: none;">
+        Trial: <span id="trialCount">0</span>/30
+      </div>
+    </div>
+    
+    <hr style="margin: 16px 0; border: 1px solid #333;">
+
+    <label><input type="checkbox" id="showTheory" checked> Show Theory</label>
+    <label><input type="checkbox" id="showRolls"> Show Rolls</label>
+    <label><input type="checkbox" id="logScale"> Logarithmic Scale</label>
+    <label><input type="checkbox" id="soundToggle"> Sound</label>
+    
+    <hr style="margin: 16px 0; border: 1px solid #333;">
+    
+    <div style="margin: 12px 0;">
+      <strong style="display: block; margin-bottom: 8px;">Graph Mode:</strong>
+      <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px 0;">
+        <input type="checkbox" id="graphModeToggle"> 
+        <span>Show Histogram</span>
+      </label>
+    </div>
+    
+    <label id="binWidthControl">Bin Width:
+      <input type="range" id="binWidthSlider" min="0.5" max="5" step="0.5" value="2">
+      <span id="binWidthValue">2.0 s</span>
+    </label>
+  </div>
+
+  <div id="graph-panel">
+    <canvas id="graphCanvas"></canvas>
+  </div>
+
+  <div id="particle-panel">
+    <canvas id="particleCanvas"></canvas>
+    <div id="tooltip"></div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
